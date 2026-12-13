@@ -1,0 +1,63 @@
+/* Fagottisten Atelier — shared navigation for content sites
+   - .fa-toggle : light / dark switch (same look as the home page)
+   - .fa-home   : link back to the home page
+   Use with /fagott-atelier/common/theme.js */
+
+:root,
+:root[data-theme="light"] {
+  --fa-btn-bg: #ECE6D8;
+  --fa-btn-ink: #16140F;
+  --fa-btn-line: #CFC5AE;
+  --fa-btn-hover: #7E6234;
+}
+:root[data-theme="dark"] {
+  --fa-btn-bg: #0A0907;
+  --fa-btn-ink: #F4F0E6;
+  --fa-btn-line: #4A443A;
+  --fa-btn-hover: #C9B48A;
+}
+
+.fa-toggle {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  background: var(--fa-btn-bg);
+  color: var(--fa-btn-ink);
+  border: 1px solid var(--fa-btn-line);
+  border-radius: 22px;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.fa-toggle:hover { border-color: var(--fa-btn-hover); }
+.fa-toggle:focus-visible { outline: 2px solid var(--fa-btn-hover); outline-offset: 2px; }
+.fa-toggle svg { width: 18px; height: 18px; display: block; }
+.fa-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .fa-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .fa-toggle .icon-moon { display: none; }
+
+.fa-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: "Manrope", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  border: 0;
+  white-space: nowrap;
+}
+.fa-home svg { width: 16px; height: 16px; flex: none; transition: transform .2s ease; }
+.fa-home:hover svg { transform: translateX(-3px); }
+.fa-home:focus-visible { outline: 2px solid var(--fa-btn-hover); outline-offset: 4px; }
+@media (max-width: 640px) {
+  .fa-home { font-size: 10px; letter-spacing: .16em; gap: 8px; }
+}
