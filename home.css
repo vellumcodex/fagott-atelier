@@ -1,0 +1,201 @@
+/* Fagott Atelier — home page */
+
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: 48px; padding-right: 48px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: relative;
+  overflow: hidden;
+  background: var(--hero);
+  color: var(--hero-ink);
+  border-bottom: 1px solid var(--hero-line);
+}
+.site-header__photo {
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 62%;
+  pointer-events: none;
+  opacity: var(--img-opacity);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 45%);
+  transition: opacity .2s ease;
+}
+.site-header__photo img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+.topbar {
+  position: relative;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.topbar__label { font-size: 11px; letter-spacing: .2em; color: var(--hero-gold); }
+
+.hero {
+  position: relative;
+  padding-top: 40px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.eyebrow { display: flex; align-items: center; gap: 16px; }
+.eyebrow__rule { display: block; width: 48px; height: 1px; background: var(--hero-gold); }
+.eyebrow__text { font-size: 12px; letter-spacing: .22em; color: var(--hero-gold); }
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: .01em;
+}
+.hero__lead {
+  margin: 0;
+  max-width: 620px;
+  font-family: var(--font-serif-jp);
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--hero-sub);
+}
+
+/* ---------- Contents ---------- */
+.contents {
+  flex: 1;
+  width: 100%;
+  padding-top: 56px;
+  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-serif-jp);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: .08em;
+}
+.section-head__count { font-size: 12px; letter-spacing: .16em; color: var(--muted); }
+
+.cards { display: flex; flex-wrap: wrap; gap: 24px; }
+
+.card {
+  flex: 1 1 300px;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 32px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+a.card:hover { border-color: var(--hover); background: var(--card-hover); }
+a.card:hover .card__go { color: var(--ink); }
+a.card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.card--disabled { cursor: default; }
+
+.card__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.card__num { font-family: var(--font-display); font-size: 44px; line-height: 1; color: var(--gold); }
+
+.status {
+  font-size: 11px;
+  letter-spacing: .12em;
+  padding: 5px 10px;
+  border: 1px solid var(--chip);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.status--live { background: var(--pill-bg); border-color: var(--pill-bg); color: var(--pill-ink); }
+
+.card__names { display: flex; flex-direction: column; gap: 6px; }
+.card__title { margin: 0; font-family: var(--font-serif-jp); font-weight: 500; font-size: 22px; }
+.card__en { font-size: 11px; letter-spacing: .2em; color: var(--gold); }
+.card__desc { margin: 0; flex: 1; font-size: 14px; line-height: 1.85; color: var(--body); }
+
+.card__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-2);
+  font-size: 12px;
+  color: var(--muted);
+}
+.card__meta { display: inline-flex; align-items: center; gap: 6px; }
+.card__meta svg { width: 12px; height: 12px; }
+.card__go { color: var(--gold); letter-spacing: .12em; transition: color .2s ease; }
+.card--disabled .card__go { color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--line); background: var(--hero); }
+.site-footer__inner {
+  padding-top: 22px;
+  padding-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .topbar { padding-top: 12px; }
+  .topbar__label { font-size: 10px; }
+  .hero { padding-top: 20px; padding-bottom: 0; gap: 12px; }
+  .eyebrow { gap: 12px; }
+  .eyebrow__rule { width: 32px; }
+  .eyebrow__text { font-size: 11px; }
+  .hero__title { font-size: 40px; }
+  .hero__lead { font-size: 14px; }
+
+  /* photo becomes a strip under the text */
+  .site-header__photo {
+    position: relative;
+    width: auto;
+    height: 130px;
+    margin-top: 4px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 45%);
+            mask-image: linear-gradient(180deg, transparent 0, #000 45%);
+  }
+  .site-header__photo img { object-position: 50% 60%; }
+  .site-header { display: flex; flex-direction: column; }
+  .site-header > .wrap { width: 100%; }
+  .site-header > .topbar { order: 1; }
+  .site-header > .hero { order: 2; }
+  .site-header > .site-header__photo { order: 3; }
+
+  .contents { padding-top: 32px; padding-bottom: 44px; gap: 24px; }
+  .section-head { padding-bottom: 12px; }
+  .section-head h2 { font-size: 17px; }
+  .section-head__count { font-size: 11px; }
+  .card { flex-basis: 100%; padding: 24px 22px 20px; gap: 14px; }
+  .card__num { font-size: 36px; }
+  .card__names { gap: 4px; }
+  .card__title { font-size: 19px; }
+  .card__desc { font-size: 13px; line-height: 1.8; }
+  .card__foot { padding-top: 14px; }
+  .site-footer__inner { flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 20px; padding-bottom: 20px; line-height: 1.7; }
+}
