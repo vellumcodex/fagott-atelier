@@ -1,0 +1,95 @@
+/* Fagott Atelier — shared design tokens and base styles
+   Used by the home page and, optionally, by each content site:
+   <link rel="stylesheet" href="/common/theme.css?v=1"> */
+
+:root,
+:root[data-theme="light"] {
+  --bg: #F4F0E6;
+  --card: #FBF9F3;
+  --card-hover: #FFFDF8;
+  --line: #D9D0BC;
+  --line-2: #E3DBC8;
+  --chip: #CFC5AE;
+  --ink: #16140F;
+  --body: #4A4438;
+  --muted: #6B6455;
+  --gold: #7E6234;
+  --hover: #9A7A45;
+  --hero: #ECE6D8;
+  --hero-line: #D9D0BC;
+  --hero-ink: #16140F;
+  --hero-sub: #4A4438;
+  --hero-gold: #7E6234;
+  --hero-btn: #CFC5AE;
+  --pill-bg: #7E6234;
+  --pill-ink: #FBF9F3;
+  --img-opacity: 1;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #12110E;
+  --card: #1C1A16;
+  --card-hover: #23201B;
+  --line: #35312A;
+  --line-2: #2C2923;
+  --chip: #4A443A;
+  --ink: #EDE7DA;
+  --body: #C4BCAC;
+  --muted: #9C9484;
+  --gold: #C9B48A;
+  --hover: #C9B48A;
+  --hero: #0A0907;
+  --hero-line: #2C2923;
+  --hero-ink: #F4F0E6;
+  --hero-sub: #CFC8B9;
+  --hero-gold: #C9B48A;
+  --hero-btn: #4A443A;
+  --pill-bg: #C9B48A;
+  --pill-ink: #12110E;
+  --img-opacity: 0.55;
+  color-scheme: dark;
+}
+
+:root {
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-serif-jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-ui: "Manrope", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* Theme toggle button (sun / moon) */
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--hero);
+  color: var(--hero-ink);
+  border: 1px solid var(--hero-btn);
+  border-radius: 22px;
+  cursor: pointer;
+  transition: border-color .2s ease;
+}
+.theme-toggle:hover { border-color: var(--hero-gold); }
+.theme-toggle:focus-visible { outline: 2px solid var(--hero-gold); outline-offset: 2px; }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
